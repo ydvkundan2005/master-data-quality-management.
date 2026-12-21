@@ -1,0 +1,4 @@
+id,domain,code,name,email,phone,city,country,taxId,status
+SUP-2001,Supplier,S-01021,Northstar Components Pvt Ltd,vendor@northstar.in,9810012345,Gurugram,India,29ABCDE1234F1Z5,Active
+SUP-2002,Supplier,S-01022,Orion Packaging Works,sales@orionpack.in,9820012345,Mumbai,India,27PQRSX5678L1Z2,Active
+SUP-2003,Supplier,S-01023,Pinnacle Office Supplies,orders@pinnacleoffice.in,9830012345,Kolkata,India,19LMNOP9012A1Z8,Active
