@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14213d">
+  <meta name="description" content="Master data operations and data quality management portfolio application.">
+  <title>MasterData | Operations Console</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#overview"><span class="brand-mark">M</span><span><b>MasterData</b><small>OPERATIONS CONSOLE</small></span></a>
+      <p class="nav-caption">WORKSPACE</p>
+      <nav>
+        <button class="nav active" data-view="overview">▦ <span>Overview</span></button>
+        <button class="nav" data-view="records">▤ <span>Master records</span><em id="nav-records">0</em></button>
+        <button class="nav" data-view="requests">⇄ <span>Request queue</span><em id="nav-requests">0</em></button>
+        <button class="nav" data-view="quality">◈ <span>Data quality</span></button>
+        <button class="nav" data-view="reconcile">⇆ <span>Reconciliation</span></button>
+        <button class="nav" data-view="audit">▧ <span>Audit trail</span></button>
+      </nav>
+      <div class="sidebar-bottom"><span class="live-dot"></span><b>Demo environment</b><small>Synthetic business data</small></div>
+    </aside>
+    <main>
+      <header class="topbar">
+        <button class="menu-btn" id="menu-toggle" aria-label="Toggle menu">☰</button>
+        <div><small>Workspace /</small> <b id="breadcrumb">Overview</b></div>
+        <label class="actor">Acting as
+          <select id="actor"><option value="Aarav Sharma">Aarav Sharma · Maker</option><option value="Priya Nair">Priya Nair · Checker</option></select>
+        </label>
+      </header>
+      <div class="content">
+        <section class="view active" id="view-overview">
+          <div class="heading"><div><p class="eyebrow">MASTER DATA OPERATIONS</p><h1>Good work starts with trusted data.</h1><p>Monitor master records, requests and data quality from one place.</p></div><button class="primary" data-new-request>＋ New data request</button></div>
+          <div class="metrics" id="overview-metrics"></div>
+          <div class="grid-two">
+            <article class="panel"><div class="panel-head"><div><h2>Data quality overview</h2><p>Completeness, uniqueness and validity across the current dataset.</p></div></div><div id="quality-overview"></div></article>
+            <article class="panel"><div class="panel-head"><div><h2>Records by domain</h2><p>Current master data inventory.</p></div></div><div id="domain-counts"></div></article>
+            <article class="panel"><div class="panel-head"><div><h2>Recent requests</h2><p>Latest maker-checker activity.</p></div><button class="link" data-go="requests">Open queue →</button></div><div id="recent-requests"></div></article>
+            <article class="panel"><div class="panel-head"><div><h2>Operations snapshot</h2><p>Work queue health.</p></div></div><div id="ops-snapshot"></div></article>
+          </div>
+          <p class="disclaimer">ⓘ This is a portfolio simulation using synthetic data. It is not connected to an enterprise master-data platform.</p>
+        </section>
+        <section class="view" id="view-records">
+          <div class="heading"><div><p class="eyebrow">MASTER DATA</p><h1>Master records</h1><p>Search and review customer, supplier and product reference data.</p></div><div class="actions"><button class="secondary" id="import-btn">Import CSV</button><input id="import-file" type="file" accept=".csv" hidden><button class="secondary" id="export-records">Export CSV</button><button class="primary" data-new-request>＋ Create request</button></div></div>
+          <div class="toolbar"><input id="record-search" placeholder="Search name, ID, email or code…"><select id="record-domain"><option>All</option><option>Customer</option><option>Supplier</option><option>Product</option></select><select id="record-status"><option>All</option><option>Active</option><option>Blocked</option><option>Retired</option></select></div>
+          <div class="panel table-wrap"><table><thead><tr><th>RECORD</th><th>DOMAIN</th><th>KEY DETAILS</th><th>STATUS</th><th>UPDATED</th><th></th></tr></thead><tbody id="records-table"></tbody></table></div>
+        </section>
+        <section class="view" id="view-requests">
+          <div class="heading"><div><p class="eyebrow">CONTROLLED WORKFLOW</p><h1>Request queue</h1><p>Track create, update, block and retire requests through maker-checker review.</p></div><button class="primary" data-new-request>＋ Submit request</button></div>
+          <div class="metrics" id="request-metrics"></div>
+          <div class="toolbar"><select id="request-status"><option>All</option><option>Pending</option><option>Approved</option><option>Rejected</option></select><select id="request-domain"><option>All</option><option>Customer</option><option>Supplier</option><option>Product</option></select></div>
+          <div class="panel table-wrap"><table><thead><tr><th>REQUEST</th><th>RECORD / DOMAIN</th><th>CHANGE</th><th>SUBMITTED BY</th><th>AGE / SLA</th><th>STATUS</th><th></th></tr></thead><tbody id="requests-table"></tbody></table></div>
+          <p class="note"><b>Maker-checker control:</b> The requester cannot approve their own request. Switch to the Checker demo user to review pending items.</p>
+        </section>
+        <section class="view" id="view-quality">
+          <div class="heading"><div><p class="eyebrow">DATA QUALITY MANAGEMENT</p><h1>Data quality centre</h1><p>Identify incomplete, invalid and potentially duplicated master records.</p></div><button class="primary" id="run-quality">↻ Run quality checks</button></div>
+          <div class="metrics" id="quality-metrics"></div>
+          <div class="panel table-wrap"><table><thead><tr><th>ISSUE</th><th>RECORD</th><th>DOMAIN</th><th>DETAIL</th><th>SEVERITY</th></tr></thead><tbody id="issues-table"></tbody></table></div>
+        </section>
+        <section class="view" id="view-reconcile">
+          <div class="heading"><div><p class="eyebrow">DATA RECONCILIATION</p><h1>Dataset reconciliation</h1><p>Compare two source extracts and identify field-level differences.</p></div><button class="secondary" id="load-demo">Load demo comparison</button></div>
+          <div class="reconcile-box panel"><label>Source A CSV<input id="source-a" type="file" accept=".csv"></label><label>Source B CSV<input id="source-b" type="file" accept=".csv"></label><label>Business key<input id="recon-key" value="code"></label><label>Compare fields<input id="recon-fields" value="name,email,phone,city,status"></label><button class="primary" id="run-recon">Run comparison</button></div>
+          <div id="recon-results"></div>
+        </section>
+        <section class="view" id="view-audit">
+          <div class="heading"><div><p class="eyebrow">TRACEABILITY & CONTROLS</p><h1>Audit trail</h1><p>Review a chronological log of important workflow actions and data changes.</p></div><button class="secondary" id="export-audit">Export audit CSV</button></div>
+          <div class="toolbar"><select id="audit-domain"><option>All</option><option>Customer</option><option>Supplier</option><option>Product</option><option>Workflow</option><option>System</option></select></div>
+          <div class="panel table-wrap"><table><thead><tr><th>DATE / TIME</th><th>ACTOR</th><th>DOMAIN</th><th>ACTION</th><th>REFERENCE</th><th>DETAIL</th></tr></thead><tbody id="audit-table"></tbody></table></div>
+        </section>
+        <footer>MasterData Operations Console · Portfolio project · Synthetic demo data</footer>
+      </div>
+    </main>
+  </div>
+  <dialog id="dialog"><form id="request-form" method="dialog"><div class="dialog-head"><div><p class="eyebrow">MASTER DATA WORKFLOW</p><h2 id="dialog-title">New data request</h2></div><button type="button" class="close" id="dialog-close">×</button></div><div id="dialog-body"></div><div class="dialog-actions"><button type="button" class="secondary" id="cancel-request">Cancel</button><button type="submit" class="primary">Submit for review →</button></div></form></dialog>
+  <div id="toast" role="status"></div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
