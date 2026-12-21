@@ -1,0 +1,4 @@
+id,domain,code,name,category,unit,price,status
+PRD-3001,Product,SKU-EL-1001,Industrial Control Relay,Electrical,Each,485,Active
+PRD-3002,Product,SKU-EL-1002,Copper Cable 2.5mm,Electrical,Meter,68,Active
+PRD-3003,Product,SKU-OF-2001,A4 Copier Paper 500 Sheets,Office Supplies,Pack,285,Active
