@@ -54,9 +54,12 @@ Open http://localhost:8000.
 
 ## GitHub Pages deployment
 
+This repository is named `master-data-quality-management.` (including its final period). The site is not deployed yet; the workflow is included for when you choose to publish it.
+
 1. In repository **Settings → Pages**, set the source to **GitHub Actions**.
-2. Push to `main`; `.github/workflows/pages.yml` builds and deploys the repository root.
-3. Check the Actions tab for a successful **Deploy static site to GitHub Pages** run.
+2. Open the **Actions** tab and select **Deploy static site to GitHub Pages**.
+3. Select **Run workflow** on the `main` branch. The workflow is manual-only, so pushing code does not publish the site automatically.
+4. Check the run and open the generated Pages URL after deployment completes.
 
 ## Data formats
 
