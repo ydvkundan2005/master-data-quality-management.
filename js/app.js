@@ -165,7 +165,7 @@ function newRequest(domain='Customer',action='Create',recordId=''){
   }
   domainInput.addEventListener('change',()=>{recordId='';updateForm();});
   actionInput.addEventListener('change',()=>{recordId='';updateForm();});
-  $('#f-record').addEventListener('change',()=>updateForm());
+  $('#f-record').addEventListener('change',()=>{recordId=$('#f-record').value;updateForm();});
   updateForm();
   $('#request-form').onsubmit=(event)=>{
     event.preventDefault();
